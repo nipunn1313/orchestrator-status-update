@@ -11,10 +11,11 @@ unblocks the next milestone.
 
 ## Check what changed
 
-- Scope the update to this effort. Start from the last update and the
-  requester's latest decisions, then check the plan and relevant workspaces and
-  agent sessions, including work the requester picked up directly. Use workspace
-  links when available.
+- Scope the update to this effort. Use the last update and the requester's
+  latest decisions to find the plan, workspaces, and agent sessions to check,
+  including work the requester picked up directly. For each workspace, check
+  its linked PRs and look up its branch on the code host for PRs opened since
+  the last update.
 - When several workstreams or independent checks need a refresh, use built-in
   subagents if available to gather evidence in parallel. Give each a workstream
   or a group of related checks, with the relevant workspace, PR, or service
@@ -34,20 +35,25 @@ unblocks the next milestone.
 
 ## Write the update
 
-- Use one short line per relevant workstream or PR. Link both the PR and its
-  workspace when both exist. Use a workspace link and “no PR yet” for local
-  work. Mention completed work only when it explains what changed or what is now
-  unblocked.
+- Build each workstream line and next steps row from the evidence you just
+  gathered. Use one short line per relevant workstream or PR. Mention completed
+  work only when it explains what changed or what is now unblocked.
+- Link both the PR and its workspace on every workstream line and in every
+  **Links** cell, including for merged work and steps someone else owns. If
+  either is absent or unverified, say which so readers know what they can
+  open. For example, write “no PR yet” or “no PR or workspace”.
 - Use a compact **Next steps** table with **#**, **Step**, **Who**, **Links**,
   and **Depends on**. List steps the requester or you can do now, followed by
   steps someone else can do now, then blocked steps in dependency order. Within
   each group, put what unblocks the next milestone first. Use one table with no
-  group labels. Include relevant PR and workspace links even if linked above.
-  Name who acts or whose review is needed when known. In **Depends on**, write
-  “Ready now” for an unblocked step and cite the step numbers for a blocked
-  step.
+  group labels. Name who acts or whose review is needed when known. In
+  **Depends on**, write “Ready now” for an unblocked step and cite the step
+  numbers for a blocked step.
 - Give each independently actionable step its own row. Split landing an approved
   PR, deploying a service, running a backfill, and enabling a flag when they
   have different prerequisites. Group changes that need the same deployment. Use
   the confirmed current plan and include only remaining actions. Treat a
   status-only request as read-only.
+
+Before sending, check each line and row against the current evidence and
+make sure every PR and workspace is linked or accounted for.
