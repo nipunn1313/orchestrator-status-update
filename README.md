@@ -22,8 +22,9 @@ You can also copy the `skills/orchestrator-status-update` directory into
 > #42 and #47 and the staging deploy. Tell me who can act now and what each
 > blocked step depends on.
 
-The update includes source links and a dependency-ordered next steps table. If
-rollout evidence is unavailable, it marks the deployment as unverified.
+The update includes source links and a dependency-ordered next steps table.
+The landing step waits for human approval and any applicable automated review.
+If rollout evidence is unavailable, it marks the deployment as unverified.
 
 ## License
 
