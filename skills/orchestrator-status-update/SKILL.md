@@ -44,23 +44,25 @@ unblocks the next milestone.
   either is absent or unverified, say which so readers know what they can
   open. For example, write “no PR yet” or “no PR or workspace”.
 - Use a compact **Next steps** table with **#**, **Step**, **Who**, **Links**,
-  and **Depends on**. List steps the requester or you can do now, followed by
-  steps someone else can do now, then blocked steps in dependency order. Within
-  each group, put what unblocks the next milestone first. Use one table with no
-  group labels. Name who acts or whose review is needed when known. In
-  **Depends on**, write “Ready now” for an unblocked step and cite the step
-  numbers for a blocked step.
-- Give each independently actionable step its own row. Split landing a PR,
-  deploying a service, running a backfill, and enabling a flag when they have
-  different prerequisites. Group changes that need the same deployment. Use
+  and **Depends on**. Order rows by their next available action. List actions
+  the requester or you can do now, followed by actions someone else can do now,
+  then blocked actions in dependency order. Within each group, put what unblocks
+  the next milestone first. Use one table with no group labels. Name who acts
+  when known. In **Depends on**, write “Ready now” for an unblocked step. Cite
+  prerequisites listed in other rows by number and describe other blockers
+  directly.
+- Keep each PR's outstanding review and landing (queue or merge) in one row.
+  In **Who**, name the outstanding human and automated reviewers and who lands
+  the PR, when known. In **Depends on**, state what's blocking landing and any
+  prerequisites. Mark landing “Ready now” only after a human reviewer approves,
+  each applicable automated reviewer posts its review, and all other blockers
+  such as CI, draft status, or conflicts are cleared. Update the same row when
+  reviews are complete.
+- Give independently actionable deployments, backfills, and flag changes their
+  own rows. When a downstream step needs a PR to land, cite its row and specify
+  that landing is required. Group changes that need the same deployment. Use
   the confirmed current plan and include only remaining actions. Treat a
   status-only request as read-only.
-- Even with green CI, mark the requester's landing step (queue or merge)
-  “Ready now” only after a human reviewer approves and each applicable automated
-  reviewer posts its review. Put outstanding review in its own “Ready now”
-  row in the group for steps someone else can do now. Name the requested human
-  reviewer, the automated reviewer, or both in **Who**, according to what's
-  missing. Make the landing row depend on the review row.
 
 Before sending, check each line and row against the current evidence and
 make sure every PR and workspace is linked or accounted for.
