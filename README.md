@@ -23,7 +23,8 @@ You can also copy the `skills/orchestrator-status-update` directory into
 > blocked step depends on.
 
 The update includes source links and a dependency-ordered next steps table.
-The landing step waits for human approval and any applicable automated review.
+Each PR has one row for outstanding reviews and landing. Landing waits for
+human approval and any applicable automated review.
 If rollout evidence is unavailable, it marks the deployment as unverified.
 
 ## License
