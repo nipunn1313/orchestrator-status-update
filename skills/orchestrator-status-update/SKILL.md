@@ -32,7 +32,9 @@ unblocks the next milestone.
   Include draft, CI, conflicts, or queue state when they affect readiness.
 - When rollout matters, check the deployment source for the version or commit
   running on the intended target. Verify it separately from merge. Say “deploy
-  unverified” when evidence is missing.
+  unverified” when evidence is missing. Verify any required mixed-version
+  compatibility. If old instances or in-flight work must drain, verify drain
+  with evidence beyond the deployed version tag.
 
 ## Write the update
 
@@ -44,25 +46,27 @@ unblocks the next milestone.
   either is absent or unverified, say which so readers know what they can
   open. For example, write “no PR yet” or “no PR or workspace”.
 - Use a compact **Next steps** table with **#**, **Step**, **Who**, **Links**,
-  and **Depends on**. Order rows by their next available action. List actions
+  and **Depends on**. Put prerequisite rows before dependent rows, even when a
+  dependent row has an action available now. For independent rows, list actions
   the requester or you can do now, followed by actions someone else can do now,
-  then blocked actions in dependency order. Within each group, put what unblocks
-  the next milestone first. Use one table with no group labels. Name who acts
-  when known. In **Depends on**, write “Ready now” for an unblocked step. Cite
-  prerequisites listed in other rows by number and describe other blockers
-  directly.
+  then blocked actions. Within each group, put what unblocks the next milestone
+  first. Use one table with no group labels. Name who acts when known. In
+  **Depends on**, write “Ready now” for an unblocked step. Cite prerequisites
+  listed in other rows by number and describe other blockers directly.
 - Keep each PR's outstanding review and landing (queue or merge) in one row.
   In **Who**, name the outstanding human and automated reviewers and who lands
-  the PR, when known. In **Depends on**, state what's blocking landing and any
-  prerequisites. Mark landing “Ready now” only after a human reviewer approves,
-  each applicable automated reviewer posts its review, and all other blockers
-  such as CI, draft status, or conflicts are cleared. Update the same row when
-  reviews are complete.
-- Give independently actionable deployments, backfills, and flag changes their
-  own rows. When a downstream step needs a PR to land, cite its row and specify
-  that landing is required. Group changes that need the same deployment. Use
-  the confirmed current plan and include only remaining actions. Treat a
-  status-only request as read-only.
+  the PR, when known. Treat landing as immediately deployable. In **Depends on**,
+  name landing blockers, including any missing or unverified rollout gates.
+  If review can proceed while landing is blocked, label the **Step** “Review
+  only — landing blocked”. Call for queueing or merging only after a human
+  reviewer approves, each applicable automated reviewer posts its review, and
+  all other gates such as CI, draft status, conflicts, and required rollout
+  checks are verified clear. Update the same row when reviews are complete.
+- Give independently actionable deployments, rollout checks, backfills, and flag
+  changes their own rows. When a downstream step needs a PR to land, cite its
+  row and specify that landing is required. Group changes that need the same
+  deployment. Use the confirmed current plan and include only remaining actions.
+  Treat a status-only request as read-only.
 
 Before sending, check each line and row against the current evidence and
 make sure every PR and workspace is linked or accounted for.
